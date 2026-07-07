@@ -1,8 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import Login from "./pages/Login";
-import TaskList from "./pages/TaskList";
-import AddTask from "./pages/AddTask";
+import TaskBoard from "./pages/TaskBoard";
 
 function PrivateRoute({ children }) {
   const { token } = useAuth();
@@ -17,15 +16,7 @@ export default function App() {
         path="/tasks"
         element={
           <PrivateRoute>
-            <TaskList />
-          </PrivateRoute>
-        }
-      />
-      <Route
-        path="/tasks/new"
-        element={
-          <PrivateRoute>
-            <AddTask />
+            <TaskBoard />
           </PrivateRoute>
         }
       />
